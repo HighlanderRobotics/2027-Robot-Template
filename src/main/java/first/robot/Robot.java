@@ -14,17 +14,16 @@ import org.wpilib.command3.Scheduler;
 import org.wpilib.epilogue.Epilogue;
 import org.wpilib.epilogue.Logged;
 
-import com.google.flatbuffers.Constants;
-
 @Logged
 public class Robot extends LoggedOpModeRobot {
   public static enum RobotMode {
-    REAL, SIM, REPLAY;
+    REAL,
+    SIM,
+    REPLAY;
   }
 
   // TODO: USE A GRADLE TASK FOR THIS??
   public static final RobotMode ROBOT_MODE = isReal() ? RobotMode.REAL : RobotMode.SIM;
-
 
   public Robot() {
     // Record metadata
