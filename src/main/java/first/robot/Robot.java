@@ -4,6 +4,7 @@
 
 package first.robot;
 
+import first.robot.util.CommandXBoxControllerMechanism;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedOpModeRobot;
 import org.littletonrobotics.junction.Logger;
@@ -13,8 +14,6 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.epilogue.Epilogue;
 import org.wpilib.epilogue.Logged;
-
-import first.robot.util.CommandXBoxControllerMechanism;
 
 @Logged
 public class Robot extends LoggedOpModeRobot {
