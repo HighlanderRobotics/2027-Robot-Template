@@ -14,6 +14,9 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.epilogue.Epilogue;
 import org.wpilib.epilogue.Logged;
+import org.wpilib.hardware.bus.CANPort;
+
+import com.ctre.phoenix6.CANBus;
 
 @Logged
 public class Robot extends LoggedOpModeRobot {
@@ -28,6 +31,13 @@ public class Robot extends LoggedOpModeRobot {
 
   private CommandXBoxControllerMechanism driver = new CommandXBoxControllerMechanism(0);
   private CommandXBoxControllerMechanism operator = new CommandXBoxControllerMechanism(1);
+
+  // CAN busses
+  private CANBus s0 = new CANBus(CANPort.CAN_S0);
+  private CANBus s1 = new CANBus(CANPort.CAN_S1);
+  private CANBus s2 = new CANBus(CANPort.CAN_S2);
+  private CANBus s3 = new CANBus(CANPort.CAN_S3);
+  private CANBus s4 = new CANBus(CANPort.CAN_S4);
 
   public Robot() {
     // Record metadata
