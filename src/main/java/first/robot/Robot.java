@@ -14,6 +14,8 @@ import org.wpilib.command3.Scheduler;
 import org.wpilib.epilogue.Epilogue;
 import org.wpilib.epilogue.Logged;
 
+import first.robot.util.CommandXBoxControllerMechanism;
+
 @Logged
 public class Robot extends LoggedOpModeRobot {
   public static enum RobotMode {
@@ -24,6 +26,9 @@ public class Robot extends LoggedOpModeRobot {
 
   // TODO: USE A GRADLE TASK FOR THIS??
   public static final RobotMode ROBOT_MODE = isReal() ? RobotMode.REAL : RobotMode.SIM;
+
+  private CommandXBoxControllerMechanism driver = new CommandXBoxControllerMechanism(0);
+  private CommandXBoxControllerMechanism operator = new CommandXBoxControllerMechanism(1);
 
   public Robot() {
     // Record metadata
