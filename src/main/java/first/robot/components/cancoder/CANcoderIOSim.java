@@ -1,10 +1,9 @@
 package first.robot.components.cancoder;
 
-import org.wpilib.math.geometry.Rotation2d;
-
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.sim.CANcoderSimState;
+import org.wpilib.math.geometry.Rotation2d;
 
 public class CANcoderIOSim extends CANcoderIO {
   private final CANcoderSimState sim;

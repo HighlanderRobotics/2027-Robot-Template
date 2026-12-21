@@ -1,15 +1,14 @@
 package first.robot.components.cancoder;
 
-import org.littletonrobotics.junction.AutoLog;
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.units.measure.Angle;
-
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.StatusCode;
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.hardware.CANcoder;
+import org.littletonrobotics.junction.AutoLog;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.units.measure.Angle;
 
 public class CANcoderIO {
   @AutoLog

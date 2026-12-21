@@ -4,6 +4,7 @@
 
 package first.robot;
 
+import com.ctre.phoenix6.CANBus;
 import first.robot.util.CommandXBoxControllerMechanism;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedOpModeRobot;
@@ -15,8 +16,6 @@ import org.wpilib.command3.Scheduler;
 import org.wpilib.epilogue.Epilogue;
 import org.wpilib.epilogue.Logged;
 import org.wpilib.hardware.bus.CANPort;
-
-import com.ctre.phoenix6.CANBus;
 
 @Logged
 public class Robot extends LoggedOpModeRobot {
