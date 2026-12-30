@@ -18,6 +18,7 @@ import org.wpilib.epilogue.Logged;
 import org.wpilib.hardware.bus.CANPort;
 
 @Logged
+@SuppressWarnings("unused")
 public class Robot extends LoggedOpModeRobot {
   public static enum RobotMode {
     REAL,
