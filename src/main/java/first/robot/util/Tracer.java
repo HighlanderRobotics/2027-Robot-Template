@@ -157,8 +157,7 @@ public class Tracer {
         state.endCycle();
       }
     } catch (Exception e) {
-      System.err.println(
-          "[Tracer] An end trace was called with no opening trace " + e);
+      System.err.println("[Tracer] An end trace was called with no opening trace " + e);
     }
   }
 
