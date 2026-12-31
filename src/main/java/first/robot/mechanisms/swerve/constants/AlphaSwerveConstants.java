@@ -15,6 +15,8 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
 import com.ctre.phoenix6.sim.TalonFXSimState.MotorType;
 import first.robot.components.camera.Camera.CameraConstants;
+import first.robot.mechanisms.swerve.module.Module.ModuleConstants;
+
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
@@ -180,27 +182,27 @@ public class AlphaSwerveConstants extends SwerveConstants {
     return Pound.of(91.08);
   }
 
-  // @Override
-  // public ModuleConstants getFrontLeftModuleConstants() {
-  //   return new ModuleConstants(
-  //       0, "Front Left", 0, 1, 0, Rotation2d.fromRotations(-0.29).plus(Rotation2d.k180deg));
-  // }
+  @Override
+  public ModuleConstants getFrontLeftModuleConstants() {
+    return new ModuleConstants(
+        0, "Front Left", 0, 1, 0, Rotation2d.fromRotations(-0.29).plus(Rotation2d.k180deg));
+  }
 
-  // @Override
-  // public ModuleConstants getFrontRightModuleConstants() {
-  //   return new ModuleConstants(1, "Front Right", 2, 3, 1, Rotation2d.fromRotations(0.012));
-  // }
+  @Override
+  public ModuleConstants getFrontRightModuleConstants() {
+    return new ModuleConstants(1, "Front Right", 2, 3, 1, Rotation2d.fromRotations(0.012));
+  }
 
-  // @Override
-  // public ModuleConstants getBackLeftModuleConstants() {
-  //   return new ModuleConstants(
-  //       2, "Back Left", 4, 5, 2, Rotation2d.fromRotations(0.229).plus(Rotation2d.k180deg));
-  // }
+  @Override
+  public ModuleConstants getBackLeftModuleConstants() {
+    return new ModuleConstants(
+        2, "Back Left", 4, 5, 2, Rotation2d.fromRotations(0.229).plus(Rotation2d.k180deg));
+  }
 
-  // @Override
-  // public ModuleConstants getBackRightModuleConstants() {
-  //   return new ModuleConstants(3, "Back Right", 6, 7, 3, Rotation2d.fromRotations(-0.205));
-  // }
+  @Override
+  public ModuleConstants getBackRightModuleConstants() {
+    return new ModuleConstants(3, "Back Right", 6, 7, 3, Rotation2d.fromRotations(-0.205));
+  }
 
   @Override
   public MotorType getTurnMotorType() {
