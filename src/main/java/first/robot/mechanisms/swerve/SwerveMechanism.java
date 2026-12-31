@@ -421,6 +421,21 @@ public class SwerveMechanism implements Mechanism {
     return getVelocityRobotRelative().toFieldRelative(getRotation());
   }
 
+
+
+  public void resetPose(Pose2d newPose) {
+    estimator.resetPose(newPose);
+    // TODO: SET MAPLE SIM POSE WHEN INTEGRATED
+  }
+
+  public void setYaw(Rotation2d newYaw) {
+    resetPose(new Pose2d(getPose().getTranslation(), newYaw));
+  }
+
+  public void setGyroYaw(Rotation2d yaw) {
+    gyroIO.setYaw(yaw);
+  }
+
   public Command runTurnSysid() {
     return this.run((coroutine) -> {
         coroutine.await(turnSysid.quasistatic(Direction.FORWARD));
