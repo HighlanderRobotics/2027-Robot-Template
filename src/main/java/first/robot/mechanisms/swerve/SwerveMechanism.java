@@ -9,6 +9,9 @@ import first.robot.mechanisms.swerve.constants.SwerveConstants;
 import first.robot.mechanisms.swerve.gyro.GyroIO;
 import first.robot.mechanisms.swerve.gyro.GyroIOInputsAutoLogged;
 import first.robot.mechanisms.swerve.gyro.GyroIOPigeon2;
+import first.robot.mechanisms.swerve.gyro.GyroIOPigeon3;
+import first.robot.mechanisms.swerve.gyro.config.GyroConfig.Pigeon2ConfigWrapper;
+import first.robot.mechanisms.swerve.gyro.config.GyroConfig.Pigeon3ConfigWrapper;
 import first.robot.mechanisms.swerve.module.ModuleIOReal;
 import first.robot.mechanisms.swerve.odometry.OdometryThreadIO;
 import first.robot.mechanisms.swerve.odometry.OdometryThreadIO.OdometryThreadIOInputs;
@@ -115,7 +118,14 @@ public class SwerveMechanism implements Mechanism {
       cameraPoses[i] = Pose3d.ZERO;
     }
 
-    this.gyroIO = new GyroIOPigeon2(0, SWERVE_CONSTANTS.getGyroConfig(), canbus);
+    if (SWERVE_CONSTANTS.getGyroConfig() instanceof Pigeon2ConfigWrapper configWrapper) {
+      this.gyroIO = new GyroIOPigeon2(SWERVE_CONSTANTS.getGyroID(), configWrapper.inner(), canbus);
+    } else if (SWERVE_CONSTANTS.getGyroConfig() instanceof Pigeon3ConfigWrapper configWrapper) {
+      this.gyroIO = new GyroIOPigeon3(SWERVE_CONSTANTS.getGyroID(), configWrapper.inner(), canbus);
+    } else {
+      // TODO: UNIT TEST THIS
+      throw new IllegalArgumentException("Gyro Configuration is of unknown type");
+    }
 
     this.kinematics = new SwerveDriveKinematics(SWERVE_CONSTANTS.getModuleTranslations());
     // Std devs copied from reefscape

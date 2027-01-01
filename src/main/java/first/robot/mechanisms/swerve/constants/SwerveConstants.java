@@ -1,10 +1,10 @@
 package first.robot.mechanisms.swerve.constants;
 
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
-import com.ctre.phoenix6.configs.Pigeon2Configuration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.sim.TalonFXSimState.MotorType;
 import first.robot.components.camera.Camera.CameraConstants;
+import first.robot.mechanisms.swerve.gyro.config.GyroConfig.GyroConfigWrapper;
 import first.robot.mechanisms.swerve.module.Module.ModuleConstants;
 
 import org.wpilib.fields.Field;
@@ -126,7 +126,7 @@ public abstract class SwerveConstants {
   /** The CAN id of the Pigeon2 */
   public abstract int getGyroID();
 
-  public abstract Pigeon2Configuration getGyroConfig();
+  public abstract GyroConfigWrapper getGyroConfig();
 
   // Hardware configurations
   /** The motor configuration for all of the drive motors */

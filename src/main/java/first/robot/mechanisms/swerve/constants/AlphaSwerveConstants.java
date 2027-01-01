@@ -15,6 +15,8 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
 import com.ctre.phoenix6.sim.TalonFXSimState.MotorType;
 import first.robot.components.camera.Camera.CameraConstants;
+import first.robot.mechanisms.swerve.gyro.config.GyroConfig.GyroConfigWrapper;
+import first.robot.mechanisms.swerve.gyro.config.GyroConfig.Pigeon2ConfigWrapper;
 import first.robot.mechanisms.swerve.module.Module.ModuleConstants;
 
 import org.wpilib.math.geometry.Rotation2d;
@@ -220,12 +222,12 @@ public class AlphaSwerveConstants extends SwerveConstants {
   }
 
   @Override
-  public Pigeon2Configuration getGyroConfig() {
+  public GyroConfigWrapper getGyroConfig() {
     Pigeon2Configuration config = new Pigeon2Configuration();
     config.MountPose.MountPosePitch = 0.18661323189735413;
     config.MountPose.MountPoseRoll = -0.706454336643219;
     config.MountPose.MountPoseYaw = 1.1713746786117554;
-    return config;
+    return new Pigeon2ConfigWrapper(config);
   }
 
   @Override
@@ -294,7 +296,7 @@ public class AlphaSwerveConstants extends SwerveConstants {
 
   @Override
   public CANcoderConfiguration getCancoderConfig(Rotation2d cancoderOffset) {
-    final var cancoderConfig = new CANcoderConfiguration();
+    final CANcoderConfiguration cancoderConfig = new CANcoderConfiguration();
     cancoderConfig.MagnetSensor.MagnetOffset = cancoderOffset.getRotations();
     cancoderConfig.MagnetSensor.SensorDirection =
         getTurnMotorInverted()
