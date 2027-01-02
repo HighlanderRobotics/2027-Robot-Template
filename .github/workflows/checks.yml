@@ -1,0 +1,112 @@
+# These are just from last year, but with new wpilib docker containers
+name: checks
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  # Checks that the build succeded
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    # Wpilib docker container
+    # Latest as of 1/1/27
+    # Need to use a container without -py. The ones with -py don't have java installed
+    container: wpilib/systemcore-cross-ubuntu:2027-24.04
+
+   # Steps represent a sequence of tasks that will be executed as part of the job
+   # Copied from onseason bot's action
+    steps:
+    # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+    - uses: actions/checkout@v3
+
+    # Declares the repository safe and not under dubious ownership.
+    - name: Add repository to git safe directories
+      run: git config --global --add safe.directory $GITHUB_WORKSPACE
+
+    # Grant execute permission for gradlew
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    # Runs a single command using the runners shell
+    - name: Compile robot code
+      run: ./gradlew assemble
+  
+  # Checks that formatting is correct
+  format:
+    name: Format
+
+    runs-on: ubuntu-latest
+
+    # Wpilib docker container
+    # Latest as of 1/1/27
+    # Need to use a container without -py. The ones with -py don't have java installed
+    container: wpilib/systemcore-cross-ubuntu:2027-24.04
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    # Copied from Onseason implementation
+    steps:
+    # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+    - uses: actions/checkout@v3
+
+    # Declares the repository safe and not under dubious ownership.
+    - name: Add repository to git safe directories
+      run: git config --global --add safe.directory $GITHUB_WORKSPACE
+
+    # Grant execute permission for gradlew
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    # Runs a single command using the runners shell
+    - name: Run formatting check
+      run: ./gradlew spotlessCheck
+
+  # Foresight's code check (Hindsight): reports likely bugs (integer division, a value never set, a CAN ID used twice…)
+  # as one comment on the PR when the PR adds or fixes one, kept up to date on each push. Report only: it never fails
+  # the run. Pinned to one Hindsight commit, so a new rule can't turn this red until we choose to move the pin.
+  code-check:
+    name: Code check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # to post and edit its one comment
+    concurrency:             # two quick pushes would otherwise race and post two comments
+      group: code-check-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: kevinclark/hindsight@984403f0aeb032fc0df73e5c3f280adc006790f7 # main 2026-10-22
+      with:
+        fail-on: none
+        comment: true
+
+  # Checks that tests succeeded
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+
+    # Wpilib docker container
+    # Latest as of 1/1/27
+    # Need to use a container without -py. The ones with -py don't have java installed
+    container: wpilib/systemcore-cross-ubuntu:2027-24.04
+
+   # Steps represent a sequence of tasks that will be executed as part of the job
+   # Copied from onseason bot's action
+    steps:
+    # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+    - uses: actions/checkout@v3
+
+    # Declares the repository safe and not under dubious ownership.
+    - name: Add repository to git safe directories
+      run: git config --global --add safe.directory $GITHUB_WORKSPACE
+
+    # Grant execute permission for gradlew
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    # Runs a single command using the runners shell
+    - name: Compile robot code
+      run: ./gradlew test
