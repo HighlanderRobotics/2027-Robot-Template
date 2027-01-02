@@ -409,7 +409,6 @@ public class SwerveMechanism implements Mechanism {
 
   public Rotation2d getRotation() {
     return getPose().getRotation();
-    ;
   }
 
   /** Returns the module states (turn angles and drive velocities) for all of the modules. */
