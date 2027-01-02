@@ -36,8 +36,7 @@ public class Superstructure {
     stateMap.put(
         SuperState.SCORE, sm.addState(Command.noRequirements((_) -> {}).named("Do nothing")));
 
-    // stateMap.put(
-    //     SuperState.ANTI_JAM, sm.addState(Command.noRequirements((_) -> {}).named("Do nothing")));
+    stateMap.put(SuperState.ANTI_JAM, sm.addState(Command.noRequirements((_) -> {}).named("Do nothing")));
 
     // Required initialization method
     sm.setInitialState(stateMap.get(SuperState.IDLE));
