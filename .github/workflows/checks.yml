@@ -108,5 +108,5 @@ jobs:
       run: chmod +x gradlew
 
     # Runs a single command using the runners shell
-    - name: Compile robot code
+    - name: Compile and test robot code
       run: ./gradlew test
