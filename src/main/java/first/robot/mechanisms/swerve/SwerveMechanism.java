@@ -317,7 +317,9 @@ public class SwerveMechanism implements Mechanism {
     // Convert drivetrain setpoint into individual module setpoints
     SwerveModuleVelocity[] states = kinematics.toSwerveModuleVelocities(speeds);
     // Makes sure each wheel isn't asked to go above its max. Recalcs the states if needed
-    states = SwerveDriveKinematics.desaturateWheelVelocities(states, SWERVE_CONSTANTS.getMaxLinearSpeed());
+    states =
+        SwerveDriveKinematics.desaturateWheelVelocities(
+            states, SWERVE_CONSTANTS.getMaxLinearSpeed());
     Logger.recordOutput("SwerveStates/Setpoints", states);
 
     Logger.recordOutput("Swerve/Target Speeds", speeds);

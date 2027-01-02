@@ -18,7 +18,6 @@ import first.robot.components.camera.Camera.CameraConstants;
 import first.robot.mechanisms.swerve.gyro.config.GyroConfig.GyroConfigWrapper;
 import first.robot.mechanisms.swerve.gyro.config.GyroConfig.Pigeon2ConfigWrapper;
 import first.robot.mechanisms.swerve.module.Module.ModuleConstants;
-
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;

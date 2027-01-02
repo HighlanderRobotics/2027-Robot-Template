@@ -1,22 +1,19 @@
 package first.robot.mechanisms.swerve.gyro;
 
-import java.util.Optional;
-
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.units.Units;
-import org.wpilib.units.measure.Angle;
-import org.wpilib.units.measure.AngularVelocity;
-
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.configs.Pigeon3Configuration;
 import com.ctre.phoenix6.hardware.Pigeon3;
 import com.google.common.collect.ImmutableSet;
-
 import first.robot.mechanisms.swerve.odometry.PhoenixOdometryThread;
 import first.robot.mechanisms.swerve.odometry.PhoenixOdometryThread.Registration;
 import first.robot.mechanisms.swerve.odometry.PhoenixOdometryThread.SignalType;
+import java.util.Optional;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.units.Units;
+import org.wpilib.units.measure.Angle;
+import org.wpilib.units.measure.AngularVelocity;
 
 public class GyroIOPigeon3 implements GyroIO {
 

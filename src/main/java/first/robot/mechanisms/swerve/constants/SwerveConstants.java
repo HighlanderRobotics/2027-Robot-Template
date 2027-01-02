@@ -6,7 +6,6 @@ import com.ctre.phoenix6.sim.TalonFXSimState.MotorType;
 import first.robot.components.camera.Camera.CameraConstants;
 import first.robot.mechanisms.swerve.gyro.config.GyroConfig.GyroConfigWrapper;
 import first.robot.mechanisms.swerve.module.Module.ModuleConstants;
-
 import org.wpilib.fields.Field;
 import org.wpilib.fields.Fields;
 import org.wpilib.math.geometry.Rotation2d;
