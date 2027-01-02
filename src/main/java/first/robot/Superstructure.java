@@ -30,6 +30,15 @@ public class Superstructure {
             Command.noRequirements((_) -> {})
                 .named("Do nothing"))); // TODO: USE ACTUAL MECHANISM COMMANDS
 
+    stateMap.put(
+        SuperState.INTAKE, sm.addState(Command.noRequirements((_) -> {}).named("Do nothing")));
+
+    stateMap.put(
+        SuperState.SCORE, sm.addState(Command.noRequirements((_) -> {}).named("Do nothing")));
+
+    stateMap.put(
+        SuperState.ANTI_JAM, sm.addState(Command.noRequirements((_) -> {}).named("Do nothing")));
+
     // Required initialization method
     sm.setInitialState(stateMap.get(SuperState.IDLE));
   }
