@@ -72,7 +72,7 @@ public class Module {
    * @return the optimized state
    */
   public SwerveModuleVelocity runClosedLoop(SwerveModuleVelocity state) {
-    state.optimize(getAngle());
+    state = state.optimize(getAngle());
 
     io.setTurnPositionSetpoint(state.angle);
     io.setDriveVelocitySetpoint(state.velocity);
@@ -88,7 +88,7 @@ public class Module {
    * @return the optimized state
    */
   public SwerveModuleVelocity runOpenLoop(SwerveModuleVelocity state, boolean focEnabled) {
-    state.optimize(getAngle());
+    state = state.optimize(getAngle());
 
     // Converts speed to voltage
     // Essentially, finds what proportion of the maximum speed the setpoint is, then, applies that

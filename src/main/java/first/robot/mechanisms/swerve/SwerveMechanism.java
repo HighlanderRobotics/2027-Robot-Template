@@ -1,5 +1,8 @@
 package first.robot.mechanisms.swerve;
 
+import static org.wpilib.units.Units.Volts;
+
+import com.ctre.phoenix6.CANBus;
 import first.robot.Robot;
 import first.robot.Robot.RobotMode;
 import first.robot.components.camera.Camera;
@@ -12,6 +15,7 @@ import first.robot.mechanisms.swerve.gyro.GyroIOPigeon2;
 import first.robot.mechanisms.swerve.gyro.GyroIOPigeon3;
 import first.robot.mechanisms.swerve.gyro.config.GyroConfig.Pigeon2ConfigWrapper;
 import first.robot.mechanisms.swerve.gyro.config.GyroConfig.Pigeon3ConfigWrapper;
+import first.robot.mechanisms.swerve.module.Module;
 import first.robot.mechanisms.swerve.module.ModuleIOReal;
 import first.robot.mechanisms.swerve.odometry.OdometryThreadIO;
 import first.robot.mechanisms.swerve.odometry.OdometryThreadIO.OdometryThreadIOInputs;
@@ -20,15 +24,10 @@ import first.robot.mechanisms.swerve.odometry.PhoenixOdometryThread.Samples;
 import first.robot.mechanisms.swerve.odometry.PhoenixOdometryThread.SignalID;
 import first.robot.mechanisms.swerve.odometry.PhoenixOdometryThread.SignalType;
 import first.robot.util.Tracer;
-import first.robot.mechanisms.swerve.module.Module;
-
-import static org.wpilib.units.Units.Volts;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
-
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.Logger;
 import org.wpilib.command3.Command;
@@ -49,8 +48,6 @@ import org.wpilib.math.kinematics.SwerveModuleVelocity;
 import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.util.Alert;
 import org.wpilib.util.Alert.Level;
-
-import com.ctre.phoenix6.CANBus;
 
 public class SwerveMechanism implements Mechanism {
   public static final SwerveConstants SWERVE_CONSTANTS = new AlphaSwerveConstants();
@@ -100,19 +97,19 @@ public class SwerveMechanism implements Mechanism {
   public SwerveMechanism(CANBus canbus) {
     // TODO: SIM VERSIONS (NON MAPLE SIM + ONCE MAPLE SIM UPDATED)
     modules =
-          new Module[] {
-            new Module(new ModuleIOReal(SWERVE_CONSTANTS.getFrontLeftModuleConstants(), canbus)),
-            new Module(new ModuleIOReal(SWERVE_CONSTANTS.getFrontRightModuleConstants(), canbus)),
-            new Module(new ModuleIOReal(SWERVE_CONSTANTS.getBackLeftModuleConstants(), canbus)),
-            new Module(new ModuleIOReal(SWERVE_CONSTANTS.getBackRightModuleConstants(), canbus))
-          };
-    
-      cameras =
-          Arrays.stream(SWERVE_CONSTANTS.getCameraConstants())
-              .map((constants) -> new Camera(new CameraIOReal(constants)))
-              .toArray(Camera[]::new);
+        new Module[] {
+          new Module(new ModuleIOReal(SWERVE_CONSTANTS.getFrontLeftModuleConstants(), canbus)),
+          new Module(new ModuleIOReal(SWERVE_CONSTANTS.getFrontRightModuleConstants(), canbus)),
+          new Module(new ModuleIOReal(SWERVE_CONSTANTS.getBackLeftModuleConstants(), canbus)),
+          new Module(new ModuleIOReal(SWERVE_CONSTANTS.getBackRightModuleConstants(), canbus))
+        };
 
-              this.cameraPoses = new Pose3d[cameras.length];
+    cameras =
+        Arrays.stream(SWERVE_CONSTANTS.getCameraConstants())
+            .map((constants) -> new Camera(new CameraIOReal(constants)))
+            .toArray(Camera[]::new);
+
+    this.cameraPoses = new Pose3d[cameras.length];
     // needed to prevent NPE
     for (int i = 0; i < cameras.length; i++) {
       cameraPoses[i] = Pose3d.ZERO;
@@ -149,7 +146,8 @@ public class SwerveMechanism implements Mechanism {
                 (state) ->
                     Logger.recordOutput(
                         "Swerve/" + modules[0].getPrefix() + "/Sysid State", state.toString())),
-            new SysIdMechanism((voltage) -> modules[0].setTurnVoltage(voltage.in(Volts)), null, this));
+            new SysIdMechanism(
+                (voltage) -> modules[0].setTurnVoltage(voltage.in(Volts)), null, this));
   }
 
   // Call from robot periodic
@@ -225,8 +223,7 @@ public class SwerveMechanism implements Mechanism {
         // Change since last sample
         moduleDeltas[moduleIndex] =
             new SwerveModulePosition(
-                modulePositions[moduleIndex].distance
-                    - lastModulePositions[moduleIndex].distance,
+                modulePositions[moduleIndex].distance - lastModulePositions[moduleIndex].distance,
                 modulePositions[moduleIndex].angle.minus(lastModulePositions[moduleIndex].angle));
 
         lastModulePositions[moduleIndex] = modulePositions[moduleIndex];
@@ -276,9 +273,7 @@ public class SwerveMechanism implements Mechanism {
       if (Robot.ROBOT_MODE == RobotMode.SIM)
         // If we're in sim, use the maplesim pose to calculate vision
         // TODO: USE MAPLE SIM POSE WHEN AVAILABLE
-        arr[k] =
-            getPose3d()
-                .transformBy(cameras[k].getCameraConstants().robotToCamera());
+        arr[k] = getPose3d().transformBy(cameras[k].getCameraConstants().robotToCamera());
       else {
         // if we're in replay, use whatever the pose was
         arr[k] = getPose3d().transformBy(cameras[k].getCameraConstants().robotToCamera());
@@ -320,9 +315,9 @@ public class SwerveMechanism implements Mechanism {
     speeds = speeds.discretize(0.02);
 
     // Convert drivetrain setpoint into individual module setpoints
-    final SwerveModuleVelocity[] states = kinematics.toSwerveModuleVelocities(speeds);
+    SwerveModuleVelocity[] states = kinematics.toSwerveModuleVelocities(speeds);
     // Makes sure each wheel isn't asked to go above its max. Recalcs the states if needed
-    SwerveDriveKinematics.desaturateWheelVelocities(states, SWERVE_CONSTANTS.getMaxLinearSpeed());
+    states = SwerveDriveKinematics.desaturateWheelVelocities(states, SWERVE_CONSTANTS.getMaxLinearSpeed());
     Logger.recordOutput("SwerveStates/Setpoints", states);
 
     Logger.recordOutput("Swerve/Target Speeds", speeds);
@@ -394,11 +389,12 @@ public class SwerveMechanism implements Mechanism {
    */
   public Command stop() {
     return this.run(
-        (coroutine) -> {
-          for (Module module : modules) {
-            module.stop();
-          }
-        }).named("Stop swerve");
+            (coroutine) -> {
+              for (Module module : modules) {
+                module.stop();
+              }
+            })
+        .named("Stop swerve");
   }
 
   public Pose2d getPose() {
@@ -431,8 +427,6 @@ public class SwerveMechanism implements Mechanism {
     return getVelocityRobotRelative().toFieldRelative(getRotation());
   }
 
-
-
   public void resetPose(Pose2d newPose) {
     estimator.resetPose(newPose);
     // TODO: SET MAPLE SIM POSE WHEN INTEGRATED
@@ -447,11 +441,13 @@ public class SwerveMechanism implements Mechanism {
   }
 
   public Command runTurnSysid() {
-    return this.run((coroutine) -> {
-        coroutine.await(turnSysid.quasistatic(Direction.FORWARD));
-        coroutine.await(turnSysid.quasistatic(Direction.REVERSE));
-        coroutine.await(turnSysid.dynamic(Direction.FORWARD));
-        coroutine.await(turnSysid.dynamic(Direction.REVERSE));
-    }).named("Turn Sysid");
+    return this.run(
+            (coroutine) -> {
+              coroutine.await(turnSysid.quasistatic(Direction.FORWARD));
+              coroutine.await(turnSysid.quasistatic(Direction.REVERSE));
+              coroutine.await(turnSysid.dynamic(Direction.FORWARD));
+              coroutine.await(turnSysid.dynamic(Direction.REVERSE));
+            })
+        .named("Turn Sysid");
   }
 }
