@@ -33,4 +33,9 @@ public class Superstructure {
     // Required initialization method
     sm.setInitialState(stateMap.get(SuperState.IDLE));
   }
+
+  @VisibleForTesting
+  Map<SuperState, State> getStateMap() {
+    return stateMap;
+  }
 }
